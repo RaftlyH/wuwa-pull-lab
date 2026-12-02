@@ -4,7 +4,10 @@ A Python + Streamlit + Plotly learning project for featured Resonator pulls.
 
 ## Use the website
 
-Open **https://raftlyh.github.io/wuwa-pull-lab/** to use the browser dashboard. All calculations run on your device; no Python installation or account is needed.
+Open **https://raftlyh.github.io/wuwa-pull-lab/** and choose **Pull simulator** or **Pull stats**. All calculations run on your device; no Python installation or account is needed.
+
+- **Pull simulator** (`simulator.html`): animated single and ten-pull reveals, persistent pity and featured guarantees, session counters, and the latest 200 results. Progress saves in browser storage. Skip animations or use instant reveal; reduced-motion preferences are respected. Start a new session to choose starting pity, guarantee, seed, and optional illustrative soft pity. Results are fictional; non-five-star signals are grouped together, and four-star items and guarantees are not modeled.
+- **Pull stats** (`stats.html`): the existing probability dashboard, including exact curves, simulation trials, milestones, and exports.
 
 The GitHub Pages version lives in `docs/` and includes exact probability curves, seeded Monte Carlo simulations, budget milestones, trial previews, and CSV/JSON downloads. The original Streamlit app remains available for local use below. Both use the same probability assumptions. Their random generators differ, so the same seed does not produce identical trials across the two versions.
 
@@ -85,7 +88,11 @@ For an accurately calibrated game calculator, replace the rates in `wuwa_pull_la
 | requirements.txt | Packages to install |
 | tests/test_probability.py | Boundary cases and independent simulation checks |
 | docs/ | Browser dashboard and calculator published with GitHub Pages |
+| docs/index.html | Main page linking the pulling simulator and pull stats |
+| docs/pull-engine.js | Stateful single-session pulls using the shared probability model |
+| docs/simulator.html | Animated pulling simulator with locally saved sessions |
 | tests/test_browser_engine.py | Browser/Python agreement and browser simulation checks (requires Node.js) |
+| tests/test_pull_session.cjs | Stateful pull rules, saved sessions, and reproducibility checks |
 
 The `wuwa_pull_lab/` package holds the calculation code, while `app.py` stays at the project root as the dashboard entry point. Local environments and generated Python caches are excluded from Git by `.gitignore`.
 
@@ -100,5 +107,7 @@ From the project folder:
 Tests cover first-pull probabilities, hard pity, guarantees, multiple copies, cumulative probabilities, reproducibility, invalid pity, and Monte Carlo agreement with exact calculations.
 
 Install Node.js to run the browser engine checks as part of this suite. They compare browser probability curves with the independent Python calculation and check seeded simulations, boundaries, and invalid inputs.
+
+Run the stateful simulator checks with `node --test tests/test_pull_session.cjs`. These cover hard pity, 50/50 losses and guarantees, batch/single equivalence, saved-session recovery, bounded history, invalid inputs, and agreement with the existing simulator.
 
 Documentation: https://docs.streamlit.io/ and https://plotly.com/python/

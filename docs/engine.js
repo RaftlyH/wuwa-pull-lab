@@ -29,7 +29,9 @@ function exactCDF(s) {
 }
 function randomGenerator(seed) {
   let a=seed>>>0;
-  return () => {a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^(a>>>15),1|a);t^=t+Math.imul(t^(t>>>7),61|t);return ((t^(t>>>14))>>>0)/4294967296;};
+  const random=() => {a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^(a>>>15),1|a);t^=t+Math.imul(t^(t>>>7),61|t);return ((t^(t>>>14))>>>0)/4294967296;};
+  random.getState=()=>a;
+  return random;
 }
 function simulate(s) {
   const random=randomGenerator(s.seed), rates=probabilities(s), times=new Uint16Array(s.runs*s.copies);
@@ -58,7 +60,7 @@ function analyze(s) {
   for(let i=0;i<horizon;i++) mean+=1-exact[i];
   return {settings:s,exact,alternative,times,horizon,counts,copiesCounts,successes,empirical,mean,rates:probabilities(s)};
 }
-if(typeof module!=='undefined') module.exports={validate,probabilities,maximumPulls,exactCDF,simulate,analyze};
+if(typeof module!=='undefined') module.exports={validate,probabilities,maximumPulls,randomGenerator,exactCDF,simulate,analyze};
 if(typeof WorkerGlobalScope!=='undefined' && self instanceof WorkerGlobalScope) self.onmessage=({data})=>{
   try {self.postMessage({result:analyze(data)});} catch(error) {self.postMessage({error:error.message});}
 };
